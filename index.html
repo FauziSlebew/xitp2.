@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XI Teknik Permesinan 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/swiper@8/swiper-bundle.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,sans-serif;background:#070b14;color:#fff;overflow-x:hidden}
+body:before{content:"";position:fixed;width:500px;height:500px;background:#ff6b35;filter:blur(180px);opacity:.1;top:-180px;left:-180px;z-index:-2}
+body:after{content:"";position:fixed;width:450px;height:450px;background:#ff9d5c;filter:blur(180px);opacity:.07;right:-150px;bottom:-150px;z-index:-2}
+section{padding:100px 20px}
+.container{max-width:1100px;margin:auto}
+nav{position:sticky;top:12px;z-index:999;width:calc(100% - 25px);max-width:850px;margin:12px auto -65px;padding:10px;background:rgba(15,20,32,.75);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.08);border-radius:50px;box-shadow:0 15px 40px rgba(0,0,0,.35)}
+nav ul{list-style:none;display:flex;justify-content:center;gap:5px}
+nav a{display:block;color:#8d95a5;text-decoration:none;font-size:12px;font-weight:600;padding:10px 18px;border-radius:30px;transition:.3s}
+nav a:hover{color:#fff;background:#ff6b35}
+#home{min-height:100vh;display:flex;align-items:center;padding-top:150px;background:radial-gradient(circle at 50% 0%,rgba(255,107,53,.08),transparent 35%)}
+.hero{text-align:center}
+.hero img.cover{width:100%;max-width:850px;aspect-ratio:16/9;object-fit:cover;display:block;margin:0 auto 35px;border-radius:25px;border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.badge{display:inline-block;padding:8px 16px;border-radius:30px;background:rgba(255,107,53,.1);border:1px solid rgba(255,107,53,.3);color:#ff8b63;font-size:10px;font-weight:800;letter-spacing:3px;margin-bottom:20px}
+h1{font-size:clamp(40px,7vw,76px);line-height:1.02;letter-spacing:-4px}
+h1 span{color:#ff6b35}
+.hero p{max-width:550px;margin:20px auto;color:#7c8596;font-size:13px;line-height:1.8}
+.era-switch{display:flex;justify-content:center;gap:5px;width:max-content;margin:45px auto 65px;padding:5px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:50px}
+.era-btn{border:0;cursor:pointer;padding:12px 28px;border-radius:40px;background:transparent;color:#777f90;font-size:12px;font-weight:700}
+.era-btn.active{color:white;background:#ff6b35;box-shadow:0 5px 25px rgba(255,107,53,.3)}
+.era-content{display:none;animation:fade .5s}
+.era-content.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.head{text-align:center;margin-bottom:55px}
+.head small{color:#ff7545;font-size:10px;font-weight:800;letter-spacing:4px}
+.head h2{font-family:"Playfair Display",serif;font-size:clamp(40px,7vw,70px);font-weight:400;margin-top:10px}
+.head h2 span{display:block;color:#ff7545;font-style:italic}
+.head p{color:#747d8f;font-size:12px;line-height:1.9;margin-top:18px}
+.swiper{padding:10px 5px 55px}
+.photo-card{overflow:hidden;border-radius:20px;background:#111725;border:1px solid rgba(255,255,255,.08);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.photo-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:.6s}
+.photo-card:hover img{transform:scale(1.05)}
+.swiper-button-next,.swiper-button-prev{color:#ff6b35}
+.swiper-pagination-bullet{background:#777}
+.swiper-pagination-bullet-active{background:#ff6b35}
+.journey{display:grid;grid-template-columns:1fr 80px 1fr;align-items:center;max-width:1000px;margin:auto}
+.journey-card{display:flex;align-items:center;gap:20px;min-height:240px;padding:28px;background:rgba(18,24,38,.8);border:1px solid rgba(255,255,255,.08);border-radius:20px}
+.journey-card.active{background:linear-gradient(145deg,rgba(255,107,53,.12),rgba(18,24,38,.9));border-color:rgba(255,107,53,.3)}
+.journey-number{font-family:"Playfair Display",serif;font-size:70px;font-style:italic;color:#ff7545;min-width:80px;text-align:center}
+.journey-content span{color:#687184;font-size:9px;font-weight:700;letter-spacing:2px}
+.journey-content h3{font-family:"Playfair Display",serif;font-size:22px;font-weight:400;margin:8px 0}
+.journey-content p{color:#7d8595;font-size:11px;line-height:1.7}
+.journey-tag{display:inline-block;margin-top:14px;padding:6px 10px;border-radius:20px;background:rgba(255,107,53,.1);color:#ff7545;font-size:8px;font-weight:800;letter-spacing:2px}
+.journey-line{height:240px;display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+.journey-dot{width:10px;height:10px;border-radius:50%;background:#ff7545;box-shadow:0 0 15px rgba(255,107,53,.7)}
+.journey-arrow{color:#ff7545;font-size:22px}
+.future{text-align:center;margin:80px 0 0}
+.future small{color:#ff7545;letter-spacing:4px;font-weight:800;font-size:9px}
+.future h3{font-family:"Playfair Display",serif;font-size:30px;font-weight:400;margin:12px}
+.future p{color:#687184;font-size:11px}
+footer{text-align:center;padding:45px 20px;background:#050810;border-top:1px solid rgba(255,255,255,.06)}
+footer h3{font-family:"Playfair Display",serif;font-weight:400}
+footer span{color:#ff6b35}
+footer p{color:#626979;font-size:10px;margin-top:8px}
+@media(max-width:750px){
+section{padding:80px 15px}
+nav{top:7px;margin:7px auto -50px}
+nav a{font-size:10px;padding:8px 12px}
+#home{padding-top:130px}
+.hero img.cover{aspect-ratio:4/3;border-radius:20px}
+h1{letter-spacing:-2px}
+.era-btn{padding:10px 20px}
+.journey{display:flex;flex-direction:column;gap:15px}
+.journey-card{width:100%;min-height:auto;padding:22px}
+.journey-number{font-size:55px;min-width:60px}
+.journey-line{height:60px;width:2px}
+}
+</style>
+</head>
+<body>
+
+<nav><ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#album">Album</a></li>
+<li><a href="#perjalanan">X → XI</a></li>
+</ul></nav>
+
+<section id="home">
+<div class="container">
+<div class="hero">
+<img class="cover" src="kelas10.jpg" alt="Foto Kelas X">
+<div class="badge">XI • TP 2</div>
+<h1>XI Teknik<br><span>Permesinan 2</span></h1>
+<p>Dari kelas X menuju kelas XI.<br>Satu perjalanan, banyak cerita, dan lebih banyak kenangan.</p>
+</div>
+
+<div class="era-switch">
+<button class="era-btn active" onclick="showEra('x',this)">Kelas X</button>
+<button class="era-btn" onclick="showEra('xi',this)">Kelas XI</button>
+</div>
+
+<div id="album">
+
+<div id="era-x" class="era-content active">
+<div class="head">
+<small>✦ OUR MEMORIES ✦</small>
+<h2>Kenangan <span>Masa Kelas X</span></h2>
+<p>Album kenangan Kelas X. Total tersedia 10 slot foto.</p>
+</div>
+
+<div class="swiper slider-x">
+<div class="swiper-wrapper">
+<div class="swiper-slide photo-card"><img src="kelas10.jpg" alt="Kenangan Kelas X"></div>
+<div class="swiper-slide photo-card"><img src="kelas10-2.jpg" alt="Kenangan Kelas X"></div>
+<div class="swiper-slide photo-card"><img src="kelas10-3.jpg" alt="Kenangan Kelas X"></div>
+<div class="swiper-slide photo-card"><img src="kelas10-4.jpg" alt="Kenangan Kelas X"></div>
+<div class="swiper-slide photo-card"><img src="kelas10-5.jpg" alt="Kenangan Kelas X"></div>
+<div class="swiper-slide photo-card"><img src="kelas10-6.jpg" alt="Kenangan Kelas X"></div>
+<div class="swiper-slide photo-card"><img src="kelas10-7.jpg" alt="Kenangan Kelas X"></div>
+<div class="swiper-slide photo-card"><img src="kelas10-8.jpg" alt="Kenangan Kelas X"></div>
+<div class="swiper-slide photo-card"><img src="kelas10-9.jpg" alt="Kenangan Kelas X"></div>
+<div class="swiper-slide photo-card"><img src="kelas10-10.jpg" alt="Kenangan Kelas X"></div>
+</div>
+<div class="swiper-button-prev"></div><div class="swiper-button-next"></div><div class="swiper-pagination"></div>
+</div>
+</div>
+
+<div id="era-xi" class="era-content">
+<div class="head">
+<small>✦ NEW CHAPTER ✦</small>
+<h2>Sekarang <span>Kelas XI</span></h2>
+<p>Album Kelas XI. Total tersedia 10 slot foto.</p>
+</div>
+
+<div class="journey">
+<div class="journey-card">
+<div class="journey-number">X</div>
+<div class="journey-content">
+<span>2025 — 2026</span><h3>Masa Kelas X</h3>
+<p>Kenangan dan cerita dari tahun pertama.</p>
+<div class="journey-tag">MEMORY</div>
+</div>
+</div>
+<div class="journey-line"><div class="journey-dot"></div><div class="journey-arrow">→</div><div class="journey-dot"></div></div>
+<div class="journey-card active">
+<div class="journey-number">XI</div>
+<div class="journey-content">
+<span>2026 — 2027</span><h3>XI Teknik Permesinan 2</h3>
+<p>Babak baru dan kenangan baru yang sedang dibuat.</p>
+<div class="journey-tag">CURRENT</div>
+</div>
+</div>
+</div>
+
+<div class="future"><small>THE STORY CONTINUES</small><h3>Cerita kita belum selesai.</h3><p>Sepuluh slot foto siap diisi dengan cerita Kelas XI.</p></div>
+
+<div class="swiper slider-xi" style="margin-top:55px">
+<div class="swiper-wrapper">
+<div class="swiper-slide photo-card"><img src="kelas11.jpg" alt="Kenangan Kelas XI"></div>
+<div class="swiper-slide photo-card"><img src="kelas11-2.jpg" alt="Kenangan Kelas XI"></div>
+<div class="swiper-slide photo-card"><img src="kelas11-3.jpg" alt="Kenangan Kelas XI"></div>
+<div class="swiper-slide photo-card"><img src="kelas11-4.jpg" alt="Kenangan Kelas XI"></div>
+<div class="swiper-slide photo-card"><img src="kelas11-5.jpg" alt="Kenangan Kelas XI"></div>
+<div class="swiper-slide photo-card"><img src="kelas11-6.jpg" alt="Kenangan Kelas XI"></div>
+<div class="swiper-slide photo-card"><img src="kelas11-7.jpg" alt="Kenangan Kelas XI"></div>
+<div class="swiper-slide photo-card"><img src="kelas11-8.jpg" alt="Kenangan Kelas XI"></div>
+<div class="swiper-slide photo-card"><img src="kelas11-9.jpg" alt="Kenangan Kelas XI"></div>
+<div class="swiper-slide photo-card"><img src="kelas11-10.jpg" alt="Kenangan Kelas XI"></div>
+</div>
+<div class="swiper-button-prev"></div><div class="swiper-button-next"></div><div class="swiper-pagination"></div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<footer>
+<h3>XI <span>Teknik Permesinan 2</span></h3>
+<p>© 2026 • XI TP 2 • Our Story Continues</p>
+</footer>
+
+<script src="https://unpkg.com/swiper@8/swiper-bundle.min.js"></script>
+<script>
+function showEra(era,button){
+ document.querySelectorAll(".era-content").forEach(x=>x.classList.remove("active"));
+ document.querySelectorAll(".era-btn").forEach(x=>x.classList.remove("active"));
+ document.getElementById("era-"+era).classList.add("active");
+ button.classList.add("active");
+}
+
+new Swiper(".slider-x",{
+ slidesPerView:1,spaceBetween:18,loop:true,grabCursor:true,
+ autoplay:{delay:3000,disableOnInteraction:false},
+ pagination:{el:".slider-x .swiper-pagination",clickable:true},
+ navigation:{nextEl:".slider-x .swiper-button-next",prevEl:".slider-x .swiper-button-prev"},
+ breakpoints:{600:{slidesPerView:2},1000:{slidesPerView:3}}
+});
+
+new Swiper(".slider-xi",{
+ slidesPerView:1,spaceBetween:18,loop:true,grabCursor:true,
+ autoplay:{delay:3200,disableOnInteraction:false},
+ pagination:{el:".slider-xi .swiper-pagination",clickable:true},
+ navigation:{nextEl:".slider-xi .swiper-button-next",prevEl:".slider-xi .swiper-button-prev"},
+ breakpoints:{600:{slidesPerView:2},1000:{slidesPerView:3}}
+});
+</script>
+</body>
+</html>
